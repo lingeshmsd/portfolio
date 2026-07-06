@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lingesh — Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Lingesh, a full-stack developer building complete systems from database to interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#hero" class="brand">L.<span>index</span></a>
+  <nav class="drawer-nav">
+    <a href="#projects" class="drawer-tab">Records</a>
+    <a href="#skills" class="drawer-tab">Ledger</a>
+    <a href="#contact" class="drawer-tab">Request</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="hero" class="hero">
+    <div class="record-card record-card--hero">
+      <div class="record-card__notch" aria-hidden="true"></div>
+      <p class="eyebrow">Catalog Record — Full-Stack Division</p>
+      <h1 class="hero__name">Lingesh</h1>
+      <p class="stamp stamp--role">Full-Stack Developer</p>
+      <p class="hero__intro">
+        I design the schema, wire the API, and ship the interface — the whole
+        stack, no missing card in the drawer. Below is the current catalog:
+        systems built end to end, and the ledger of tools I build them with.
+      </p>
+      <div class="hero__actions">
+        <a href="#projects" class="btn btn--primary">Browse the catalog</a>
+        <a href="#contact" class="btn btn--ghost">Request a card</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <p class="eyebrow">The Ledger</p>
+    <h2 class="section__title">Skills on file</h2>
+    <div id="skills-ledger" class="ledger" aria-live="polite">
+      <p class="loading-text">Pulling the ledger…</p>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <p class="eyebrow">Open the Drawer</p>
+    <h2 class="section__title">Selected records</h2>
+    <div id="projects-grid" class="projects-grid" aria-live="polite">
+      <p class="loading-text">Filing through records…</p>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <p class="eyebrow">Request Slip</p>
+    <h2 class="section__title">File a request</h2>
+    <form id="contact-form" class="slip">
+      <div class="slip__field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required maxlength="120">
+      </div>
+      <div class="slip__field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required maxlength="200">
+      </div>
+      <div class="slip__field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required maxlength="5000"></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary">Submit slip</button>
+      <p id="contact-status" class="slip__status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Catalog maintained by Lingesh · Last stamped <span id="footer-year"></span></p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

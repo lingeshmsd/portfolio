@@ -1,0 +1,56 @@
+-- Sample data. Replace with your own projects, skills, and details.
+-- Run with: psql -U <user> -d <database> -f seed.sql
+
+INSERT INTO projects
+    (catalog_no, title, subtitle, description, tech_stack, role, status, year_completed, github_url, live_url, image_url, featured, sort_order)
+VALUES
+    ('001',
+     'Electronics Store',
+     'Full-stack e-commerce platform for electronics retail',
+     'A database-backed storefront with cart, checkout, and order history. Built with integer-cent pricing to avoid floating-point rounding errors, a Prisma schema modelling products, carts, and orders, and Stripe handling payment collection end to end.',
+     ARRAY['Next.js','React','TypeScript','Prisma','PostgreSQL','Stripe','Auth.js'],
+     'Solo full-stack developer',
+     'in-progress',
+     2026,
+     'https://github.com/your-username/electronics-store',
+     NULL,
+     NULL,
+     true, 1),
+    ('002',
+     'Recipe Sharing API',
+     'REST API for a community recipe box',
+     'A REST API where users can publish recipes, tag them by cuisine and diet, and search by ingredient. Replace this with a real project of yours.',
+     ARRAY['Node.js','Express','PostgreSQL'],
+     'Solo backend developer',
+     'completed',
+     2025,
+     'https://github.com/your-username/recipe-api',
+     NULL,
+     NULL,
+     false, 2),
+    ('003',
+     'Habit Tracker',
+     'Small React app for tracking daily habits',
+     'A lightweight habit tracker with streak counting and a calendar heatmap view. Replace this with a real project of yours.',
+     ARRAY['React','JavaScript','CSS'],
+     'Solo frontend developer',
+     'completed',
+     2024,
+     'https://github.com/your-username/habit-tracker',
+     'https://your-habit-tracker.example.com',
+     NULL,
+     false, 3);
+
+INSERT INTO skills (category, name, level, sort_order) VALUES
+    ('Languages',  'JavaScript / TypeScript', 5, 1),
+    ('Languages',  'SQL',                     4, 2),
+    ('Languages',  'Python',                  3, 3),
+    ('Frameworks', 'React',                   5, 1),
+    ('Frameworks', 'Next.js',                 4, 2),
+    ('Frameworks', 'Node.js / Express',       5, 3),
+    ('Databases',  'PostgreSQL',              4, 1),
+    ('Databases',  'Prisma ORM',              4, 2),
+    ('Databases',  'MongoDB',                 3, 3),
+    ('Tools',      'Git / GitHub',            5, 1),
+    ('Tools',      'Docker',                  3, 2),
+    ('Tools',      'Stripe API',              3, 3);

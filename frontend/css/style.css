@@ -1,0 +1,421 @@
+/* ============================================================
+   Design tokens
+   ============================================================ */
+:root {
+  --ink: #1b2430;
+  --ink-soft: #2a364a;
+  --paper: #f1ece0;
+  --paper-dark: #e4dcc8;
+  --slate: #4b5563;
+  --slate-light: #7a8494;
+  --brass: #b08d45;
+  --brass-dark: #8f7136;
+  --stamp-green: #35533f;
+  --stamp-red: #8c2f2b;
+
+  --font-display: "Fraunces", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-body: "IBM Plex Sans", sans-serif;
+
+  --radius: 6px;
+  --shadow-card: 0 2px 0 rgba(27, 36, 48, 0.06), 0 10px 24px -12px rgba(27, 36, 48, 0.35);
+  --max-width: 1080px;
+}
+
+/* ============================================================
+   Reset & base
+   ============================================================ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 0.6rem;
+}
+
+/* ============================================================
+   Header / drawer navigation
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem clamp(1.25rem, 5vw, 3rem);
+  background: rgba(27, 36, 48, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(176, 141, 69, 0.25);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: var(--paper);
+}
+.brand span { color: var(--brass); font-style: normal; }
+
+.drawer-nav { display: flex; gap: 0.5rem; }
+
+.drawer-tab {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--paper);
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(241, 236, 224, 0.25);
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  background: rgba(241, 236, 224, 0.04);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.drawer-tab:hover { background: var(--brass); color: var(--ink); border-color: var(--brass); }
+
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 2rem);
+}
+.section__title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 600;
+  color: var(--paper);
+  margin-bottom: 2.25rem;
+}
+
+.loading-text {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--slate-light);
+}
+
+/* ============================================================
+   Hero / master record card
+   ============================================================ */
+.hero {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 2rem) 1rem;
+}
+
+.record-card {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.record-card--hero {
+  margin-top: 34px;
+  padding: clamp(2.25rem, 6vw, 3.5rem);
+}
+
+.record-card__notch {
+  position: absolute;
+  top: -28px;
+  left: 28px;
+  background: var(--brass);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0% 100%);
+}
+.record-card__notch::before { content: "Master Record — No. 000"; }
+
+.hero__name {
+  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 0.9rem;
+}
+
+.stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border: 2px solid var(--stamp-green);
+  border-radius: 4px;
+  color: var(--stamp-green);
+  transform: rotate(-3deg);
+  margin-bottom: 1.5rem;
+}
+
+.hero__intro {
+  max-width: 56ch;
+  color: var(--slate);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--ink);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn--primary { background: var(--ink); color: var(--paper); }
+.btn--primary:hover { transform: translateY(-2px); background: var(--ink-soft); }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { transform: translateY(-2px); background: rgba(27, 36, 48, 0.06); }
+
+/* ============================================================
+   Ledger (skills)
+   ============================================================ */
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.75rem;
+}
+
+.ledger-block {
+  background: rgba(241, 236, 224, 0.04);
+  border: 1px solid rgba(176, 141, 69, 0.25);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.ledger-block.is-visible { opacity: 1; transform: translateY(0); }
+
+.ledger-block__category {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 1rem;
+  border-bottom: 1px dashed rgba(176, 141, 69, 0.35);
+  padding-bottom: 0.6rem;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0;
+  font-size: 0.92rem;
+}
+
+.ledger-row__dots {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--brass);
+  font-size: 0.8rem;
+}
+.ledger-row__dots span.dim { color: rgba(241, 236, 224, 0.25); }
+
+/* ============================================================
+   Projects grid & card
+   ============================================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem 1.75rem;
+}
+
+.project-card {
+  position: relative;
+  margin-top: 26px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 1.75rem 1.5rem 1.5rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.project-card.is-visible { opacity: 1; transform: translateY(0); }
+
+.project-card__tab {
+  position: absolute;
+  top: -22px;
+  left: 18px;
+  background: var(--brass);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  padding: 5px 12px;
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0% 100%);
+}
+
+.project-card__status {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border: 1.5px solid var(--stamp-green);
+  border-radius: 3px;
+  color: var(--stamp-green);
+  transform: rotate(4deg);
+}
+.project-card__status--progress { border-color: var(--stamp-red); color: var(--stamp-red); }
+
+.project-card__title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.35rem;
+  padding-right: 5.5rem;
+}
+
+.project-card__subtitle {
+  color: var(--slate);
+  font-size: 0.92rem;
+  margin-bottom: 0.9rem;
+}
+
+.project-card__description {
+  font-size: 0.88rem;
+  color: var(--slate);
+  margin-bottom: 1rem;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+  list-style: none;
+  padding: 0;
+}
+.tech-tags li {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  background: var(--paper-dark);
+  color: var(--ink-soft);
+  padding: 0.25rem 0.55rem;
+  border-radius: 3px;
+}
+
+.project-card__links {
+  display: flex;
+  gap: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  border-top: 1px dashed rgba(75, 85, 99, 0.3);
+  padding-top: 0.9rem;
+}
+.project-card__links a { text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--brass); }
+.project-card__links a:hover { color: var(--brass-dark); }
+
+/* ============================================================
+   Contact / call slip
+   ============================================================ */
+.slip {
+  max-width: 520px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.slip__field { margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.slip__field label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.slip__field input,
+.slip__field textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.65rem 0.75rem;
+  border: none;
+  border-bottom: 1.5px dashed var(--slate-light);
+  background: transparent;
+  color: var(--ink);
+  resize: vertical;
+}
+.slip__field input:focus,
+.slip__field textarea:focus { border-bottom-color: var(--brass); }
+
+.slip__status {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.slip__status[data-state="success"] { color: var(--stamp-green); }
+.slip__status[data-state="error"] { color: var(--stamp-red); }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  text-align: center;
+  padding: 2.5rem 1rem 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--slate-light);
+  border-top: 1px solid rgba(176, 141, 69, 0.2);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 640px) {
+  .site-header { padding: 0.9rem 1.1rem; }
+  .drawer-nav { gap: 0.3rem; }
+  .drawer-tab { padding: 0.4rem 0.6rem; font-size: 0.7rem; }
+  .hero__actions { flex-direction: column; }
+  .btn { text-align: center; }
+}
